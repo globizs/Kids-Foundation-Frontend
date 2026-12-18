@@ -1,5 +1,6 @@
 "use client";
 
+import { stageLabel } from "@/data/stageLabels";
 import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -131,7 +132,7 @@ export function AcademicStages({
           <div
             role="tablist"
             aria-label="Academic stages tabs"
-            className="inline-flex items-center gap-2 sm:gap-5 md:gap-8 bg-[#E8EFF8] px-4 sm:px-7 py-2.5 rounded-full border border-[#D5E2F3] overflow-x-auto max-w-full scrollbar-none"
+            className="grid w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 bg-[#E8EFF8] p-3 rounded-2xl border border-[#D5E2F3]"
           >
             {stages.map((stage) => {
               const isActive = activeTabId === stage.id;
@@ -142,17 +143,17 @@ export function AcademicStages({
                   aria-selected={isActive}
                   onClick={() => setActiveTabId(stage.id)}
                   className={cn(
-                    "relative py-1 px-2.5 text-xs sm:text-[13px] font-semibold transition-all cursor-pointer select-none flex items-center gap-1.5 whitespace-nowrap",
+                    "relative py-1 px-2.5 text-xs sm:text-[13px] font-semibold transition-all cursor-pointer select-none flex items-center gap-1.5 justify-center text-balance",
                     isActive
                       ? "text-[#17345F]"
                       : "text-[#64748B] hover:text-[#17345F]"
                   )}
                 >
                   <span className="text-[#F47C61] font-bold">{stage.tabNumber}</span>
-                  <span>{stage.tabLabel}</span>
+                  <span>{stageLabel(stage.tabLabel)}</span>
 
                   {isActive && (
-                    <span className="absolute -bottom-2.5 left-2.5 right-2.5 h-[2px] bg-[#F47C61] rounded-full animate-in fade-in" />
+                    <span className="absolute -bottom-1 left-2.5 right-2.5 h-[2px] bg-[#F47C61] rounded-full animate-in fade-in" />
                   )}
                 </button>
               );
@@ -171,7 +172,7 @@ export function AcademicStages({
                 </span>
 
                 <h3 className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-[#17345F] leading-[1.25] tracking-tight mb-4">
-                  {currentStage.heading}
+                  {stageLabel(currentStage.heading)}
                 </h3>
 
                 <p

@@ -1,3 +1,4 @@
+import { stageLabel } from "@/data/stageLabels";
 import React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -27,7 +28,7 @@ export default async function LearningPage() {
       ?.map((st, idx) => {
           return {
             id: st.stageId || `stage-${idx}`,
-            title: st.title,
+            title: stageLabel(st.title || ""),
             boldIntro: st.boldIntro,
             description: st.description ?? [],
             activities: st.activities ?? [],

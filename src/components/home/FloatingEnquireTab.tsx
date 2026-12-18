@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { stageLabels } from "@/data/stageLabels";
 import Link from "next/link";
 import {
   X,
@@ -13,11 +14,7 @@ import {
   BookOpen,
 } from "lucide-react";
 
-interface FloatingEnquireTabProps {
-  stages?: string[];
-}
-
-export function FloatingEnquireTab({ stages }: FloatingEnquireTabProps) {
+export function FloatingEnquireTab() {
   const [isOpen, setIsOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -28,8 +25,6 @@ export function FloatingEnquireTab({ stages }: FloatingEnquireTabProps) {
     grade: "",
     message: "",
   });
-
-  const stageOptions = stages ?? [];
 
   // Handle escape key to close drawer
   useEffect(() => {
@@ -107,7 +102,7 @@ export function FloatingEnquireTab({ stages }: FloatingEnquireTabProps) {
         </button>
       </aside>
 
-      {/* ── 2. Interactive Quick Enquiry Drawer / Modal ── */}
+      {/* ── 2. Interactive Quick Admission Enquiry Drawer / Modal ── */}
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-end sm:p-4 overflow-y-auto">
           {/* Backdrop */}
@@ -125,7 +120,7 @@ export function FloatingEnquireTab({ stages }: FloatingEnquireTabProps) {
 
               <div className="flex items-center justify-between relative z-10">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#FBBF24]">
+                  <div className="shrink-0 w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#FBBF24]">
                     <Sparkles className="w-5 h-5" />
                   </div>
                   <h3 className="text-lg sm:text-xl font-bold tracking-tight text-white leading-tight">
@@ -214,24 +209,38 @@ export function FloatingEnquireTab({ stages }: FloatingEnquireTabProps) {
                     </div>
                   </div>
 
-                  <div>
-                    <label className="text-xs font-bold text-slate-700 block mb-1">
+                  <fieldset className="min-w-0">
+                    <legend className="text-xs font-bold text-slate-700 mb-1">
                       Class / Grade Seeking Admission *
-                    </label>
-                    <select
-                      required
-                      value={formData.grade}
-                      onChange={(e) => setFormData({ ...formData, grade: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#17345F] bg-white cursor-pointer"
-                    >
-                      <option value="">Select Grade / Stage</option>
-                      {stageOptions.map((st) => (
-                        <option key={st} value={st}>
-                          {st}
-                        </option>
+                    </legend>
+                    <details className="rounded-xl border border-slate-200 text-sm text-slate-800">
+                      <summary className="cursor-pointer rounded-xl px-3.5 py-3 focus-visible:ring-2 focus-visible:ring-[#17345F]">
+                        {formData.grade || "Select Grade / Stage"}
+                      </summary>
+                      {stageLabels.map((stage) => (
+                        <label key={stage} className="flex items-start gap-2 border-t border-slate-100 px-3 py-3 cursor-pointer hover:bg-slate-50 focus-within:bg-blue-50">
+                          <input
+                            type="radio"
+                            name="grade"
+                            required
+                            className="mt-1 shrink-0 accent-[#17345F]"
+                            value={stage}
+                            checked={formData.grade === stage}
+                            onInvalid={(event) => event.currentTarget.closest("details")?.setAttribute("open", "")}
+                            onChange={() => setFormData({ ...formData, grade: stage })}
+                            onClick={(event) => {
+                              const dropdown = event.currentTarget.closest("details");
+                              if (dropdown) {
+                                dropdown.open = false;
+                                dropdown.querySelector("summary")?.focus();
+                              }
+                            }}
+                          />
+                          {stage}
+                        </label>
                       ))}
-                    </select>
-                  </div>
+                    </details>
+                  </fieldset>
 
                   <div>
                     <label className="text-xs font-bold text-slate-700 block mb-1">
